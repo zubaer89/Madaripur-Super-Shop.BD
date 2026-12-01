@@ -1,0 +1,910 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madaripur Super Shop BD</title>
+<style>
+:root {
+  --green:#087b43;
+  --dark:#123c29;
+  --light:#f4f8f3;
+  --orange:#ff9d27;
+  --white:#fff;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f6f8f6;
+  color:#202820;
+}
+header {
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:20;
+  box-shadow:0 2px 12px #0001;
+}
+.top {
+  background:var(--green);
+  color:white;
+  text-align:center;
+  padding:9px;
+  font-size:13px;
+}
+.nav {
+  max-width:1250px;
+  margin:auto;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo {
+  font-size:23px;
+  font-weight:900;
+  color:var(--green);
+}
+.logo small {
+  display:block;
+  color:#666;
+  font-size:11px;
+  letter-spacing:2px;
+}
+.search {
+  flex:1;
+  max-width:500px;
+  display:flex;
+}
+.search input {
+  width:100%;
+  padding:13px;
+  border:1px solid #ddd;
+  border-radius:10px 0 0 10px;
+  outline:none;
+}
+.search button {
+  border:none;
+  background:var(--green);
+  color:white;
+  padding:0 20px;
+  border-radius:0 10px 10px 0;
+  cursor:pointer;
+}
+.cartBtn {
+  border:none;
+  background:#e8f5ec;
+  color:var(--green);
+  padding:12px 17px;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.hero {
+  background:linear-gradient(120deg,#064e31,#0b9954);
+  color:white;
+  padding:55px 20px;
+}
+.hero-inner {
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:30px;
+  flex-wrap:wrap;
+}
+.hero h1 {
+  font-size:clamp(32px,5vw,55px);
+  margin:0 0 15px;
+}
+.hero p { line-height:1.8; }
+.hero .badge {
+  background:#ffffff20;
+  display:inline-block;
+  padding:9px 14px;
+  border-radius:30px;
+}
+.hero button {
+  background:var(--orange);
+  color:#222;
+  border:none;
+  padding:14px 23px;
+  font-weight:bold;
+  border-radius:8px;
+  cursor:pointer;
+}
+.hero-art {
+  font-size:100px;
+  filter:drop-shadow(0 10px 15px #0003);
+}
+.container {
+  max-width:1250px;
+  margin:30px auto;
+  padding:0 15px;
+}
+.section-title {
+  font-size:25px;
+  margin:0 0 20px;
+}
+.categories {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(125px,1fr));
+  gap:12px;
+}
+.cat {
+  background:white;
+  padding:17px 10px;
+  text-align:center;
+  border-radius:13px;
+  border:1px solid #eee;
+  cursor:pointer;
+  transition:.2s;
+}
+.cat:hover {
+  transform:translateY(-4px);
+  border-color:var(--green);
+}
+.cat .emoji { font-size:32px; }
+.cat strong {
+  display:block;
+  margin-top:8px;
+  font-size:13px;
+}
+.toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:20px;
+}
+.toolbar select {
+  padding:11px;
+  border:1px solid #ddd;
+  background:white;
+  border-radius:8px;
+  min-width:160px;
+}
+.toolbar button {
+  border:none;
+  background:#e8f5ec;
+  color:var(--green);
+  padding:11px 15px;
+  border-radius:8px;
+  cursor:pointer;
+}
+.count {
+  color:#666;
+  margin-bottom:15px;
+}
+.products {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:16px;
+}
+.product {
+  background:white;
+  border:1px solid #eee;
+  border-radius:13px;
+  overflow:hidden;
+  transition:.25s;
+  animation:fade .35s;
+}
+.product:hover {
+  transform:translateY(-5px);
+  box-shadow:0 10px 24px #00000010;
+}
+@keyframes fade {
+  from { opacity:0; transform:translateY(8px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.product img {
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:contain;
+  background:#fff;
+  padding:9px;
+}
+.product-info { padding:12px; }
+.brand {
+  font-size:11px;
+  color:var(--green);
+  font-weight:bold;
+  text-transform:uppercase;
+}
+.product h3 {
+  font-size:14px;
+  height:38px;
+  overflow:hidden;
+  margin:7px 0;
+}
+.category-tag {
+  font-size:11px;
+  color:#777;
+}
+.price {
+  color:var(--green);
+  font-weight:bold;
+  font-size:17px;
+  margin:10px 0;
+}
+.add {
+  width:100%;
+  border:none;
+  padding:11px;
+  background:var(--green);
+  color:white;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+.add:hover { background:#055c32; }
+.load {
+  display:block;
+  margin:30px auto;
+  padding:13px 25px;
+  background:var(--green);
+  color:white;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+.features {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+.feature {
+  background:white;
+  border-radius:12px;
+  padding:22px;
+  text-align:center;
+}
+.feature span { font-size:30px; }
+footer {
+  background:#123c29;
+  color:white;
+  padding:35px 20px;
+  margin-top:40px;
+}
+.footer-inner {
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:25px;
+}
+footer p { line-height:1.7; }
+.cart-overlay {
+  position:fixed;
+  inset:0;
+  background:#0007;
+  z-index:99;
+  display:none;
+}
+.cart-overlay.open { display:block; }
+.cart-panel {
+  background:white;
+  position:absolute;
+  right:0;
+  top:0;
+  height:100%;
+  width:min(450px,100%);
+  padding:20px;
+  overflow:auto;
+}
+.cart-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.cart-head button {
+  font-size:25px;
+  border:none;
+  background:none;
+  cursor:pointer;
+}
+.cart-items { margin:20px 0; }
+.cart-item {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  border-bottom:1px solid #eee;
+  padding:13px 0;
+}
+.cart-item button {
+  border:none;
+  padding:5px 9px;
+  background:#e8f5ec;
+  cursor:pointer;
+}
+.total {
+  font-size:22px;
+  font-weight:bold;
+  margin:20px 0;
+}
+.checkout {
+  width:100%;
+  background:#20bd5a;
+  color:white;
+  border:none;
+  border-radius:9px;
+  padding:15px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.empty {
+  padding:35px 10px;
+  text-align:center;
+  color:#777;
+}
+@media(max-width:1000px) {
+  .products { grid-template-columns:repeat(4,1fr); }
+}
+@media(max-width:700px) {
+  .products { grid-template-columns:repeat(2,1fr); gap:10px; }
+  .hero { padding:35px 18px; }
+  .hero-art { font-size:70px; }
+  .features { grid-template-columns:repeat(2,1fr); }
+  .nav { justify-content:center; }
+  .logo { width:100%; text-align:center; }
+  .search { max-width:none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">🛒 All your daily essentials at one shop | Madaripur, Bangladesh</div>
+  <div class="nav">
+    <div class="logo">
+      MADARIPUR SUPER SHOP BD
+      <small>YOUR DAILY SHOPPING PARTNER</small>
+    </div>
+    <div class="search">
+      <input id="search" placeholder="Search products, brands..." oninput="renderProducts()">
+      <button onclick="renderProducts()">Search</button>
+    </div>
+    <button class="cartBtn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="badge">Welcome to Madaripur Super Shop BD</span>
+      <h1>Everything You Need,<br>All in One Place!</h1>
+      <p>Groceries, fresh food, household items, personal care and more.</p>
+      <button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+        SHOP NOW ↓
+      </button>
+    </div>
+    <div class="hero-art">🛒🥦🍎</div>
+  </div>
+</section>
+
+<div class="container">
+  <h2 class="section-title">Shop by Category</h2>
+  <div class="categories" id="categories"></div>
+</div>
+
+<div class="container" id="shop">
+  <h2 class="section-title">Our Products</h2>
+  <div class="toolbar">
+    <select id="categoryFilter" onchange="onCategoryChange()">
+      <option value="">All Categories</option>
+    </select>
+    <select id="brandFilter" onchange="renderProducts()">
+      <option value="">All Brands</option>
+    </select>
+    <select id="sortFilter" onchange="renderProducts()">
+      <option value="">Default Sorting</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+      <option value="name">Name A–Z</option>
+    </select>
+    <button onclick="resetFilters()">Reset Filters</button>
+  </div>
+  <div class="count" id="count"></div>
+  <div class="products" id="products"></div>
+  <button class="load" id="loadMore" onclick="loadMore()">Load More Products</button>
+</div>
+
+<div class="container">
+  <h2 class="section-title">Why Shop With Us?</h2>
+  <div class="features">
+    <div class="feature"><span>🛍️</span><h3>Wide Selection</h3><p>Daily essentials for your family</p></div>
+    <div class="feature"><span>💰</span><h3>Fair Prices</h3><p>Affordable shopping in Bangladesh</p></div>
+    <div class="feature"><span>📲</span><h3>Easy Ordering</h3><p>Order directly through WhatsApp</p></div>
+    <div class="feature"><span>🏠</span><h3>Local Shop</h3><p>Serving Madaripur customers</p></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h2>MADARIPUR SUPER SHOP BD</h2>
+      <p>Your trusted shop for daily essentials.</p>
+      <p>Owner: Md Zubaer Molla</p>
+    </div>
+    <div>
+      <h3>Contact & Orders</h3>
+      <p>WhatsApp: 01571389569</p>
+      <p>Location: Madaripur, Bangladesh</p>
+    </div>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay">
+  <div class="cart-panel">
+    <div class="cart-head">
+      <h2>Your Shopping Cart</h2>
+      <button onclick="closeCart()">×</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="total" id="cartTotal"></div>
+    <button class="checkout" onclick="checkout()">Order via WhatsApp</button>
+  </div>
+</div>
+
+<script>
+// SHOP DETAILS
+const SHOP_NAME = "Madaripur Super Shop BD";
+const OWNER = "Md Zubaer Molla";
+const WHATSAPP = "8801571389569";
+
+// Category & brand product catalog
+// Image URLs are keyword-search-based illustrative photos.
+// Replace with verified product packshots for exact products.
+const catalog = [
+{c:"Grocery & Staples",b:"Fresh",n:"Soybean Oil",p:175,kw:"soybean oil"},
+{c:"Grocery & Staples",b:"Teer",n:"Soybean Oil",p:178,kw:"cooking oil"},
+{c:"Grocery & Staples",b:"Bashundhara",n:"Atta",p:65,kw:"flour"},
+{c:"Grocery & Staples",b:"Bashundhara",n:"Maida",p:70,kw:"flour"},
+{c:"Grocery & Staples",b:"Bashundhara",n:"Suji",p:75,kw:"semolina"},
+{c:"Grocery & Staples",b:"ACI Pure",n:"Salt",p:38,kw:"salt"},
+{c:"Grocery & Staples",b:"Radhuni",n:"Turmeric Powder",p:55,kw:"turmeric powder"},
+{c:"Grocery & Staples",b:"Radhuni",n:"Chili Powder",p:65,kw:"chili powder"},
+{c:"Grocery & Staples",b:"Radhuni",n:"Coriander Powder",p:55,kw:"coriander powder"},
+{c:"Grocery & Staples",b:"Radhuni",n:"Cumin Powder",p:80,kw:"cumin powder"},
+{c:"Grocery & Staples",b:"Radhuni",n:"Garam Masala",p:70,kw:"spice powder"},
+{c:"Grocery & Staples",b:"PRAN",n:"Mustard Oil",p:180,kw:"mustard oil"},
+{c:"Grocery & Staples",b:"Fresh",n:"Sugar",p:125,kw:"sugar"},
+{c:"Grocery & Staples",b:"PRAN",n:"Chinigura Rice",p:95,kw:"rice"},
+{c:"Grocery & Staples",b:"Miniket",n:"Rice",p:75,kw:"rice grain"},
+{c:"Grocery & Staples",b:"ACI Pure",n:"Lentils",p:120,kw:"lentils"},
+{c:"Grocery & Staples",b:"PRAN",n:"Chickpeas",p:90,kw:"chickpeas"},
+{c:"Grocery & Staples",b:"Radhuni",n:"Chicken Masala",p:60,kw:"spice mix"},
+{c:"Grocery & Staples",b:"Radhuni",n:"Biryani Masala",p:65,kw:"biryani spice"},
+{c:"Grocery & Staples",b:"Fresh",n:"Black Pepper",p:90,kw:"black pepper"},
+{c:"Snacks & Biscuits",b:"Olympic",n:"Energy Plus Biscuit",p:25,kw:"biscuits"},
+{c:"Snacks & Biscuits",b:"Olympic",n:"Toast Biscuit",p:30,kw:"toast biscuits"},
+{c:"Snacks & Biscuits",b:"PRAN",n:"Potato Crackers",p:20,kw:"potato chips"},
+{c:"Snacks & Biscuits",b:"PRAN",n:"Chips",p:25,kw:"chips packet"},
+{c:"Snacks & Biscuits",b:"Nestle",n:"KitKat Chocolate",p:50,kw:"chocolate bar"},
+{c:"Snacks & Biscuits",b:"Cadbury",n:"Dairy Milk",p:70,kw:"chocolate"},
+{c:"Snacks & Biscuits",b:"PRAN",n:"Candy",p:10,kw:"candy"},
+{c:"Snacks & Biscuits",b:"Olympic",n:"Cream Biscuit",p:25,kw:"cream biscuits"},
+{c:"Snacks & Biscuits",b:"Mr. Noodles",n:"Instant Noodles",p:25,kw:"instant noodles"},
+{c:"Snacks & Biscuits",b:"PRAN",n:"Popcorn",p:35,kw:"popcorn"},
+{c:"Beverages",b:"Nestle",n:"Nescafe Coffee",p:180,kw:"coffee jar"},
+{c:"Beverages",b:"Lipton",n:"Tea Bags",p:110,kw:"tea bags"},
+{c:"Beverages",b:"Ispahani",n:"Mirzapore Tea",p:120,kw:"black tea"},
+{c:"Beverages",b:"PRAN",n:"Mango Juice",p:30,kw:"mango juice"},
+{c:"Beverages",b:"PRAN",n:"Orange Juice",p:30,kw:"orange juice"},
+{c:"Beverages",b:"Coca-Cola",n:"Coke",p:40,kw:"cola bottle"},
+{c:"Beverages",b:"Pepsi",n:"Pepsi",p:40,kw:"cola bottle"},
+{c:"Beverages",b:"Sprite",n:"Lemon Drink",p:40,kw:"lemon soda"},
+{c:"Beverages",b:"Milo",n:"Malt Drink",p:220,kw:"malt drink"},
+{c:"Beverages",b:"Tang",n:"Orange Drink Powder",p:25,kw:"orange drink powder"},
+{c:"Dairy & Eggs",b:"Aarong Dairy",n:"Milk",p:90,kw:"milk carton"},
+{c:"Dairy & Eggs",b:"Farm Fresh",n:"Milk",p:90,kw:"milk carton"},
+{c:"Dairy & Eggs",b:"Pran Dairy",n:"UHT Milk",p:90,kw:"milk carton"},
+{c:"Dairy & Eggs",b:"Aarong Dairy",n:"Butter",p:180,kw:"butter"},
+{c:"Dairy & Eggs",b:"Pran Dairy",n:"Cheese",p:150,kw:"cheese"},
+{c:"Dairy & Eggs",b:"Aarong Dairy",n:"Yogurt",p:80,kw:"yogurt"},
+{c:"Dairy & Eggs",b:"Local",n:"Eggs",p:150,kw:"eggs"},
+{c:"Dairy & Eggs",b:"Nestle",n:"Milk Powder",p:450,kw:"milk powder"},
+{c:"Dairy & Eggs",b:"Pran Dairy",n:"Condensed Milk",p:90,kw:"condensed milk"},
+{c:"Dairy & Eggs",b:"Aarong Dairy",n:"Chocolate Milk",p:40,kw:"chocolate milk"},
+{c:"Personal Care",b:"Unilever",n:"Sunsilk Shampoo",p:180,kw:"shampoo"},
+{c:"Personal Care",b:"Unilever",n:"Dove Shampoo",p:220,kw:"shampoo"},
+{c:"Personal Care",b:"Unilever",n:"Clear Shampoo",p:210,kw:"shampoo"},
+{c:"Personal Care",b:"Unilever",n:"Lux Soap",p:55,kw:"soap"},
+{c:"Personal Care",b:"Unilever",n:"Lifebuoy Soap",p:50,kw:"soap"},
+{c:"Personal Care",b:"Unilever",n:"Dove Soap",p:80,kw:"beauty soap"},
+{c:"Personal Care",b:"Unilever",n:"Vaseline Lotion",p:180,kw:"body lotion"},
+{c:"Personal Care",b:"Unilever",n:"Fair & Lovely Cream",p:120,kw:"face cream"},
+{c:"Personal Care",b:"Unilever",n:"Closeup Toothpaste",p:100,kw:"toothpaste"},
+{c:"Personal Care",b:"Unilever",n:"Pepsodent Toothpaste",p:95,kw:"toothpaste"},
+{c:"Personal Care",b:"P&G",n:"Head & Shoulders Shampoo",p:230,kw:"shampoo"},
+{c:"Personal Care",b:"P&G",n:"Pantene Shampoo",p:220,kw:"shampoo"},
+{c:"Personal Care",b:"P&G",n:"Gillette Razor",p:120,kw:"razor"},
+{c:"Personal Care",b:"Marico",n:"Parachute Coconut Oil",p:160,kw:"coconut oil"},
+{c:"Personal Care",b:"Marico",n:"Hair Oil",p:140,kw:"hair oil"},
+{c:"Personal Care",b:"Square",n:"Meril Petroleum Jelly",p:90,kw:"petroleum jelly"},
+{c:"Personal Care",b:"ACI",n:"Savlon Soap",p:55,kw:"antibacterial soap"},
+{c:"Personal Care",b:"ACI",n:"Savlon Handwash",p:120,kw:"hand wash"},
+{c:"Personal Care",b:"Square",n:"Maya Cream",p:100,kw:"skin cream"},
+{c:"Personal Care",b:"Unilever",n:"Rexona Deodorant",p:220,kw:"deodorant"},
+{c:"Home Cleaning",b:"Unilever",n:"Wheel Washing Powder",p:65,kw:"detergent powder"},
+{c:"Home Cleaning",b:"Unilever",n:"Surf Excel Powder",p:160,kw:"detergent"},
+{c:"Home Cleaning",b:"P&G",n:"Ariel Detergent",p:180,kw:"detergent powder"},
+{c:"Home Cleaning",b:"Unilever",n:"Vim Dishwash Bar",p:35,kw:"dishwashing bar"},
+{c:"Home Cleaning",b:"Unilever",n:"Vim Liquid",p:120,kw:"dishwashing liquid"},
+{c:"Home Cleaning",b:"ACI",n:"Floor Cleaner",p:150,kw:"floor cleaner"},
+{c:"Home Cleaning",b:"Reckitt",n:"Harpic Toilet Cleaner",p:130,kw:"toilet cleaner"},
+{c:"Home Cleaning",b:"Reckitt",n:"Lizol Floor Cleaner",p:180,kw:"floor cleaner"},
+{c:"Home Cleaning",b:"ACI",n:"Mosquito Coil",p:70,kw:"mosquito coil"},
+{c:"Home Cleaning",b:"ACI",n:"Mosquito Spray",p:250,kw:"insect spray"},
+{c:"Baby Care",b:"Pampers",n:"Baby Diaper",p:450,kw:"baby diaper"},
+{c:"Baby Care",b:"Huggies",n:"Baby Diaper",p:420,kw:"baby diaper"},
+{c:"Baby Care",b:"Unilever",n:"Baby Lotion",p:180,kw:"baby lotion"},
+{c:"Baby Care",b:"Unilever",n:"Baby Shampoo",p:160,kw:"baby shampoo"},
+{c:"Baby Care",b:"Meril",n:"Baby Soap",p:70,kw:"baby soap"},
+{c:"Baby Care",b:"Nestle",n:"Cerelac",p:380,kw:"baby cereal"},
+{c:"Baby Care",b:"Nestle",n:"NAN Formula",p:850,kw:"baby formula"},
+{c:"Baby Care",b:"Johnson's",n:"Baby Powder",p:180,kw:"baby powder"},
+{c:"Baby Care",b:"Huggies",n:"Baby Wipes",p:160,kw:"baby wipes"},
+{c:"Baby Care",b:"Meril",n:"Baby Oil",p:150,kw:"baby oil"},
+{c:"Frozen Food",b:"Kazi Farms",n:"Chicken Nuggets",p:280,kw:"chicken nuggets"},
+{c:"Frozen Food",b:"Kazi Farms",n:"Chicken Sausage",p:260,kw:"chicken sausage"},
+{c:"Frozen Food",b:"Golden Harvest",n:"French Fries",p:220,kw:"french fries"},
+{c:"Frozen Food",b:"Golden Harvest",n:"Frozen Paratha",p:150,kw:"paratha"},
+{c:"Frozen Food",b:"PRAN",n:"Frozen Samosa",p:160,kw:"samosa"},
+{c:"Frozen Food",b:"Kazi Farms",n:"Chicken Meat",p:350,kw:"chicken meat"},
+{c:"Frozen Food",b:"Golden Harvest",n:"Fish Finger",p:280,kw:"fish fingers"},
+{c:"Frozen Food",b:"PRAN",n:"Frozen Vegetable",p:140,kw:"frozen vegetables"},
+{c:"Frozen Food",b:"Kazi Farms",n:"Burger Patty",p:260,kw:"burger patty"},
+{c:"Frozen Food",b:"Golden Harvest",n:"Spring Roll",p:180,kw:"spring rolls"},
+{c:"Fruits & Vegetables",b:"Fresh",n:"Potato 1kg",p:35,kw:"potatoes"},
+{c:"Fruits & Vegetables",b:"Fresh",n:"Onion 1kg",p:60,kw:"onions"},
+{c:"Fruits & Vegetables",b:"Fresh",n:"Tomato 1kg",p:50,kw:"tomatoes"},
+{c:"Fruits & Vegetables",b:"Fresh",n:"Garlic 250g",p:60,kw:"garlic"},
+{c:"Fruits & Vegetables",b:"Fresh",n:"Ginger 250g",p:70,kw:"ginger"},
+{c:"Fruits & Vegetables",b:"Fresh",n:"Banana",p:60,kw:"banana"},
+{c:"Fruits & Vegetables",b:"Fresh",n:"Apple 1kg",p:250,kw:"apples"},
+{c:"Fruits & Vegetables",b:"Fresh",n:"Orange 1kg",p:220,kw:"oranges"},
+{c:"Fruits & Vegetables",b:"Fresh",n:"Carrot 1kg",p:70,kw:"carrots"},
+{c:"Fruits & Vegetables",b:"Fresh",n:"Cucumber 1kg",p:50,kw:"cucumber"},
+{c:"Bakery",b:"PRAN",n:"Bread",p:60,kw:"bread loaf"},
+{c:"Bakery",b:"Local Bakery",n:"Cake",p:120,kw:"cake"},
+{c:"Bakery",b:"Local Bakery",n:"Cupcake",p:45,kw:"cupcake"},
+{c:"Bakery",b:"PRAN",n:"Bun",p:35,kw:"bread bun"},
+{c:"Bakery",b:"Local Bakery",n:"Cookies",p:100,kw:"cookies"},
+{c:"Bakery",b:"Local Bakery",n:"Donut",p:60,kw:"donut"},
+{c:"Bakery",b:"PRAN",n:"Rusk",p:70,kw:"rusk toast"},
+{c:"Bakery",b:"Local Bakery",n:"Brown Bread",p:90,kw:"brown bread"},
+{c:"Bakery",b:"Local Bakery",n:"Pastry",p:80,kw:"pastry"},
+{c:"Bakery",b:"Local Bakery",n:"Cream Roll",p:45,kw:"cream roll"},
+{c:"Stationery",b:"Matador",n:"Ball Pen",p:10,kw:"ballpoint pen"},
+{c:"Stationery",b:"Matador",n:"Pencil",p:8,kw:"pencil"},
+{c:"Stationery",b:"Deli",n:"Notebook",p:45,kw:"notebook"},
+{c:"Stationery",b:"Energizer",n:"Battery",p:100,kw:"battery"},
+{c:"Stationery",b:"Deli",n:"Scissors",p:60,kw:"scissors"},
+{c:"Stationery",b:"Deli",n:"Glue Stick",p:35,kw:"glue stick"},
+{c:"Stationery",b:"Matador",n:"Marker",p:25,kw:"marker pen"},
+{c:"Stationery",b:"Deli",n:"Stapler",p:100,kw:"stapler"},
+{c:"Stationery",b:"Deli",n:"Tape",p:30,kw:"adhesive tape"},
+{c:"Stationery",b:"Deli",n:"Ruler",p:15,kw:"ruler"},
+{c:"Kitchen & Household",b:"Bashundhara",n:"Tissue Box",p:65,kw:"tissue box"},
+{c:"Kitchen & Household",b:"Bashundhara",n:"Kitchen Tissue",p:100,kw:"kitchen tissue"},
+{c:"Kitchen & Household",b:"Local",n:"Plastic Container",p:120,kw:"food container"},
+{c:"Kitchen & Household",b:"Local",n:"Water Bottle",p:100,kw:"water bottle"},
+{c:"Kitchen & Household",b:"Local",n:"Mug",p:70,kw:"mug"},
+{c:"Kitchen & Household",b:"Local",n:"Plate",p:100,kw:"plate"},
+{c:"Kitchen & Household",b:"Local",n:"Glass Set",p:150,kw:"drinking glass"},
+{c:"Kitchen & Household",b:"Local",n:"Kitchen Sponge",p:30,kw:"kitchen sponge"},
+{c:"Kitchen & Household",b:"Local",n:"Garbage Bags",p:80,kw:"trash bags"},
+{c:"Kitchen & Household",b:"Local",n:"Aluminium Foil",p:120,kw:"aluminium foil"},
+{c:"Health & Hygiene",b:"ACI",n:"Savlon Antiseptic",p:90,kw:"antiseptic"},
+{c:"Health & Hygiene",b:"Reckitt",n:"Dettol Antiseptic",p:140,kw:"antiseptic liquid"},
+{c:"Health & Hygiene",b:"Unilever",n:"Hand Sanitizer",p:100,kw:"hand sanitizer"},
+{c:"Health & Hygiene",b:"Bashundhara",n:"Facial Tissue",p:50,kw:"facial tissue"},
+{c:"Health & Hygiene",b:"Local",n:"Cotton Buds",p:45,kw:"cotton swabs"},
+{c:"Health & Hygiene",b:"Local",n:"Cotton",p:60,kw:"cotton wool"},
+{c:"Health & Hygiene",b:"ACI",n:"Bandage",p:50,kw:"bandage"},
+{c:"Health & Hygiene",b:"Local",n:"Face Mask",p:10,kw:"face mask"},
+{c:"Health & Hygiene",b:"Unilever",n:"Toothbrush",p:50,kw:"toothbrush"},
+{c:"Health & Hygiene",b:"Unilever",n:"Mouthwash",p:180,kw:"mouthwash"},
+{c:"Pet Supplies",b:"Whiskas",n:"Cat Food",p:120,kw:"cat food"},
+{c:"Pet Supplies",b:"Pedigree",n:"Dog Food",p:160,kw:"dog food"},
+{c:"Pet Supplies",b:"Local",n:"Pet Bowl",p:120,kw:"pet bowl"},
+{c:"Pet Supplies",b:"Local",n:"Cat Litter",p:250,kw:"cat litter"},
+{c:"Pet Supplies",b:"Whiskas",n:"Cat Treats",p:100,kw:"cat treats"},
+{c:"Pet Supplies",b:"Pedigree",n:"Dog Treats",p:100,kw:"dog treats"},
+{c:"Pet Supplies",b:"Local",n:"Pet Shampoo",p:180,kw:"pet shampoo"},
+{c:"Pet Supplies",b:"Local",n:"Pet Brush",p:100,kw:"pet brush"},
+{c:"Pet Supplies",b:"Local",n:"Pet Leash",p:150,kw:"dog leash"},
+{c:"Pet Supplies",b:"Local",n:"Pet Toy",p:120,kw:"pet toy"}
+];
+
+// Category emoji
+const categoryIcons = {
+ "Grocery & Staples":"🍚",
+ "Snacks & Biscuits":"🍪",
+ "Beverages":"🥤",
+ "Dairy & Eggs":"🥛",
+ "Personal Care":"🧴",
+ "Home Cleaning":"🧹",
+ "Baby Care":"👶",
+ "Frozen Food":"🧊",
+ "Fruits & Vegetables":"🥦",
+ "Bakery":"🍞",
+ "Stationery":"✏️",
+ "Kitchen & Household":"🍽️",
+ "Health & Hygiene":"🩹",
+ "Pet Supplies":"🐾"
+};
+
+// Create a 200-product catalogue with distinct SKU names and photo seeds
+const products = [];
+const sizeVariants = [
+ "Small Pack","Regular Pack","Family Pack","Value Pack"
+];
+
+catalog.forEach((item,index)=>{
+  // Base SKU
+  products.push({
+    id:index+1,
+    category:item.c,
+    brand:item.b,
+    name:item.n,
+    price:item.p,
+    keyword:item.kw,
+    variant:""
+  });
+});
+
+// Create additional unique variants until catalogue reaches 200
+let variantNo=1;
+while(products.length < 200) {
+  const base = catalog[(products.length * 7 + variantNo) % catalog.length];
+  const variant = sizeVariants[variantNo % sizeVariants.length];
+  const name = base.n + " - " + variant + " " + variantNo;
+  products.push({
+    id:products.length+1,
+    category:base.c,
+    brand:base.b,
+    name:name,
+    price:Math.round(base.p*(1+(variantNo%3)*0.4)),
+    keyword:base.kw,
+    variant:variantNo
+  });
+  variantNo++;
+}
+
+// Images: keyword-based image endpoint; distinct lock number for each SKU.
+// Not a verified branded packshot. Replace with exact product images if needed.
+function imageUrl(product) {
+  const words = encodeURIComponent(product.keyword + " supermarket product");
+  return `https://loremflickr.com/480/480/${words}?lock=${product.id}`;
+}
+
+let cart = JSON.parse(localStorage.getItem("madaripurCart") || "[]");
+let selectedCategory = "";
+let shown = 40;
+
+// Build category tiles
+const allCategories = [...new Set(catalog.map(p=>p.c))];
+
+function buildCategories() {
+  const wrap = document.getElementById("categories");
+  wrap.innerHTML = allCategories.map(cat=>`
+    <div class="cat" onclick="chooseCategory('${cat}')">
+      <div class="emoji">${categoryIcons[cat] || "🛒"}</div>
+      <strong>${cat}</strong>
+    </div>
+  `).join("");
+
+  const filter = document.getElementById("categoryFilter");
+  filter.innerHTML = `<option value="">All Categories</option>`+
+    allCategories.map(cat=>`<option>${cat}</option>`).join("");
+}
+
+function chooseCategory(cat) {
+  selectedCategory = cat;
+  document.getElementById("categoryFilter").value = cat;
+  updateBrands();
+  renderProducts();
+  document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+}
+
+function onCategoryChange() {
+  selectedCategory = document.getElementById("categoryFilter").value;
+  updateBrands();
+  renderProducts();
+}
+
+function updateBrands() {
+  const brands = [...new Set(
+    catalog.filter(p=>!selectedCategory || p.c===selectedCategory)
+    .map(p=>p.b)
+  )].sort();
+
+  document.getElementById("brandFilter").innerHTML =
+    `<option value="">All Brands</option>`+
+    brands.map(b=>`<option>${b}</option>`).join("");
+}
+
+function resetFilters() {
+  selectedCategory="";
+  document.getElementById("search").value="";
+  document.getElementById("categoryFilter").value="";
+  document.getElementById("brandFilter").value="";
+  document.getElementById("sortFilter").value="";
+  updateBrands();
+  renderProducts();
+}
+
+function renderProducts() {
+  const search = document.getElementById("search").value.toLowerCase();
+  const cat = document.getElementById("categoryFilter").value;
+  const brand = document.getElementById("brandFilter").value;
+  const sort = document.getElementById("sortFilter").value;
+
+  let list = products.filter(p=>
+    (!cat || p.category===cat) &&
+    (!brand || p.brand===brand) &&
+    (!search || `${p.name} ${p.brand} ${p.category}`.toLowerCase().includes(search))
+  );
+
+  if(sort==="low") list.sort((a,b)=>a.price-b.price);
+  if(sort==="high") list.sort((a,b)=>b.price-a.price);
+  if(sort==="name") list.sort((a,b)=>a.name.localeCompare(b.name));
+
+  document.getElementById("count").textContent =
+    `Showing ${Math.min(shown,list.length)} of ${list.length} products`;
+
+  document.getElementById("products").innerHTML =
+    list.slice(0,shown).map(p=>`
+      <div class="product">
+        <img src="${imageUrl(p)}"
+          alt="${p.name}"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='https://placehold.co/480x480/f5f5f5/555?text=Product+Image'">
+        <div class="product-info">
+          <div class="brand">${p.brand}</div>
+          <h3>${p.name}</h3>
+          <div class="category-tag">${p.category}</div>
+          <div class="price">৳${p.price}</div>
+          <button class="add" onclick="addToCart(${p.id})">+ Add to Cart</button>
+        </div>
+      </div>
+    `).join("");
+
+  document.getElementById("loadMore").style.display =
+    shown < list.length ? "block" : "none";
+}
+
+function loadMore() {
+  shown += 40;
+  renderProducts();
+}
+
+function addToCart(id) {
+  const product = products.find(p=>p.id===id);
+  const existing = cart.find(i=>i.id===id);
+  if(existing) existing.qty++;
+  else cart.push({...product,qty:1});
+
+  saveCart();
+  updateCartCount();
+  alert(product.name+" added to cart!");
+}
+
+function saveCart() {
+  localStorage.setItem("madaripurCart",JSON.stringify(cart));
+}
+
+function updateCartCount() {
+  const count=cart.reduce((sum,item)=>sum+item.qty,0);
+  document.getElementById("cartCount").textContent=count;
+}
+
+function openCart() {
+  document.getElementById("cartOverlay").classList.add("open");
+  renderCart();
+}
+function closeCart() {
+  document.getElementById("cartOverlay").classList.remove("open");
+}
+
+function renderCart() {
+  const wrap=document.getElementById("cartItems");
+  if(!cart.length) {
+    wrap.innerHTML='<div class="empty">Your cart is empty 🛒</div>';
+    document.getElementById("cartTotal").textContent="";
+    return;
+  }
+
+  wrap.innerHTML=cart.map(item=>`
+    <div class="cart-item">
+      <div>
+        <strong>${item.name}</strong><br>
+        <small>${item.brand} · ৳${item.price}</small><br>
+        <button onclick="changeQty(${item.id},-1)">−</button>
+        <strong>${item.qty}</strong>
+        <button onclick="changeQty(${item.id},1)">+</button>
+        <button onclick="removeItem(${item.id})">Remove</button>
+      </div>
+      <strong>৳${item.price*item.qty}</strong>
+    </div>
+  `).join("");
+
+  const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+  document.getElementById("cartTotal").textContent="Total: ৳"+total;
+}
+
+function changeQty(id,delta) {
+  const item=cart.find(i=>i.id===id);
+  if(!item) return;
+  item.qty+=delta;
+  if(item.qty<=0) cart=cart.filter(i=>i.id!==id);
+  saveCart();
+  updateCartCount();
+  renderCart();
+}
+
+function removeItem(id) {
+  cart=cart.filter(i=>i.id!==id);
+  saveCart();
+  updateCartCount();
+  renderCart();
+}
+
+function checkout() {
+  if(!cart.length) {
+    alert("Your cart is empty!");
+    return;
+  }
+
+  const customerName=prompt("Please enter your name:");
+  if(!customerName) return;
+
+  const phone=prompt("Please enter your phone number:");
+  if(!phone) return;
+
+  const address=prompt("Please enter your delivery address:");
+  if(!address) return;
+
+  const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+
+  const lines=cart.map((item,i)=>
+    `${i+1}. ${item.name} (${item.brand}) x ${item.qty} = ৳${item.price*item.qty}`
+  ).join("\n");
+
+  const message=
+`🛒 NEW ORDER - ${SHOP_NAME}
+
+👤 Customer: ${customerName}
+📞 Phone: ${phone}
+📍 Address: ${address}
+
+🧾 ORDER ITEMS:
+${lines}
+
+💰 TOTAL: ৳${total}
+
+Please confirm my order.`;
+
+  const url=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+  window.open(url,"_blank");
+
+  closeCart();
+}
+
+// Init
+buildCategories();
+updateBrands();
+renderProducts();
+updateCartCount();
+</script>
+</body>
+</html>
